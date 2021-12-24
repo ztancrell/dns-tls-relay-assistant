@@ -1,3 +1,39 @@
-# dns-tls-relay-assistant
+# dns tls relay assistant
+This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy proxy).
 
- This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy proxy). 
+# Requirements
+  1. Windows 10 & Linux VM (in bridged networking mode)
+  2. [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay)
+
+# How To Install/Use?
+## Windows 10 (w/ Linux VM)
+  1. Create a Linux VM, Make that VM use Bridged networking mode.
+  2. Download DNS TLS Relay and this script.
+  3. Open a Terminal where this script is located.
+  4. Enter "chmod +x dot-relay.sh" hit enter.
+  5. Enter "sudo ./dot-relay.sh" hit enter, run through setup.
+  7. Enjoy!
+
+## Linux Terminal
+  1. Download DNS TLS Relay and this script.
+  2. Open a terminal where this script is located.
+  3. Enter "chmod +x dot-relay.sh" hit enter.
+  4. Enter "sudo ./dot-relay.sh" hit enter, run through setup.
+  5. Enjoy!
+
+ 
+# Why Did I Make This
+I decided to create this script because I wanted to have a simple way of running the DNS TLS Relay instead of having to remember the command, as I cannot just let my computer run 24/7.
+
+# How It Works
+This script is basically a wrapper for running the DNS TLS relay command [(found here)](https://github.com/DOWRIGHTTV/dns-tls-relay). 
+
+# Known Issues
+  1. The script will kill the dns tls relay and print some segmentation fault error. I am trying to find a fix for this, I have no idea what is causing it.
+  2. If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
+
+# Credits
+[DOWRIGHT](https://www.github.com/DOWRIGHTTV) - DNS TLS RELAY
+
+# Contribute
+You can contribute to this project by helping me improve this script in anyway possible. Thanks!

@@ -29,8 +29,7 @@ I decided to create this script because I wanted to have a simple way of running
 This script is basically a wrapper for running the DNS TLS relay command [(found here)](https://github.com/DOWRIGHTTV/dns-tls-relay). 
 
 # Known Issues
-  1. The script will kill the dns tls relay and print some segmentation fault error. I am trying to find a fix for this, I have no idea what is causing it.
-  2. If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
+ - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
 
 # Credits
 [DOWRIGHT](https://www.github.com/DOWRIGHTTV) - DNS TLS RELAY

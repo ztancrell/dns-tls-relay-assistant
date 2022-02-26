@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 
-set -Eeuo pipefail
-trap cleanup SIGINT SIGTERM ERR EXIT
-
 # Just a stupid banner and title change
-change_title_print_banner() {
+function change_title_print_banner() {
+    printf '\033]2;dns tls relay assistant\a'
     echo "|-----------------------------------------------------|"
     echo "|                                                     |"
     echo "|          :: dns tls relay assistant ::              |"
@@ -12,25 +10,24 @@ change_title_print_banner() {
     echo "|                                                     |"
     echo "|-----------------------------------------------------|"
     echo ""
-    printf '\033]2;dns tls relay assistant\a'
 }
 
 # Get/Set the directory for the dns over tls relay
-change_directory() {
+function change_directory() {
     echo "Please specify the directory of dns-tls-relay-master (downloaded from https://www.github.com/DOWRIGHTTV/dns-tls-relay) here : "
     read -r dot_relay_dir
-    cd "$dot_relay_dir" || exit
+    cd "$dot_relay_dir" || die "$1"
 }
 
 # Gets the interface IP that will be used as the DNS server
-get_interface_ip() {
-    msg "${RED}!! ATTENTION !!${NOFORMAT} : This IP goes into your preferred DNS server on your HOST OS"
+function get_interface_ip() {
+    msg "!! ATTENTION !! : This IP goes into your preferred DNS server on your HOST OS"
     msg "Enter interface IP here (ex. 127.0.0.1): "
     read -r interface_ip
 }
 
 # User provides the DoT supported DNS server (Cloudflare, Quad9, etc) as long as it supports DoT
-set_dot_server() {
+function set_dot_server() {
     msg "Enter your preferred primary DNS provider here (ex. 9.9.9.9):"
     read -r primary_dns
 
@@ -41,87 +38,44 @@ set_dot_server() {
     secondary="$secondary_dns"
 }
 
-set_keep_alive() {
+function set_keep_alive() {
     msg "Enter your preferred keep alive here (4, 6, 8):"
     read -r keep_alive
 }
 
 # running the python script with the requested arguments
-run_with_arguments() {
+function run_with_arguments() {
     printf '\033]2;DNS TLS Relay\a' # literally just changes the title of terminal
-    msg "${RED}!! ATTENTION !! ${NOFORMAT}: If you use Linux with NetworkManager, Run 'sudo systemctl restart NetworkManager.service' to ensure everything works (you should see connections being made)"
-    python3 ./run_relay.py -l"$interface_ip" -r "$primary" "$secondary" -k"$keep_alive" -c
+    msg "!! ATTENTION !! : If you use Linux with NetworkManager, Run 'sudo systemctl restart NetworkManager.service' to ensure everything works (you should see connections being made)"
+    python3 ./run_relay.py -l"$interface_ip" -r "$primary" "$secondary" -k"$keep_alive" -c -v
 }
 
-usage() {
-  cat <<EOF
-Usage: $(basename "${BASH_SOURCE[0]}") [-h] [-v] [-f] -p param_value arg1 [arg2...]
-
-User friendly way of running DOWRIGHT's dns tls relay (privacy proxy).
-
-Available options:
-
--h, --help      Print this help and exit
--v, --verbose   Print script debug info
-EOF
-  exit
-}
-
-cleanup() {
-  trap - SIGINT SIGTERM ERR EXIT
-  # script cleanup here
-}
-
-setup_colors() {
-  if [[ -t 2 ]] && [[ -z "${NO_COLOR-}" ]] && [[ "${TERM-}" != "dumb" ]]; then
-    NOFORMAT='\033[0m' RED='\033[0;31m' GREEN='\033[0;32m' ORANGE='\033[0;33m' BLUE='\033[0;34m' PURPLE='\033[0;35m' CYAN='\033[0;36m' YELLOW='\033[1;33m'
-  else
-    NOFORMAT='' RED='' GREEN='' ORANGE='' BLUE='' PURPLE='' CYAN='' YELLOW=''
-  fi
-}
-
-msg() {
+function msg() {
   echo >&2 -e "${1-}"
 }
 
-die() {
+function die() {
   local msg=$1
   local code=${2-1} # default exit status 1
   msg "$msg"
   exit "$code"
 }
 
-parse_params() {
-  while :; do
-    case "${1-}" in
-    -h | --help) usage ;;
-    -v | --verbose) set -x ;;
-    --no-color) NO_COLOR=1 ;;
-
-    -?*) die "${RED}Unknown option: $1 ${NOFORMAT}" ;;
-    *) break ;;
-    esac
-    shift
-  done
-
-  return 0
+function main() {
+  clear
+  change_title_print_banner
+  change_directory
+  get_interface_ip
+  set_dot_server
+  set_keep_alive
+  msg "... dns-tls-assistant complete ..."
+  run_with_arguments
 }
 
 # check if script ran as sudo
 if [ "$UID" -gt 0 ]; then
-     msg "Sorry, this script must be run as ROOT!"
-     exit 1
+  msg "Sorry, this script must be run as ROOT!"
+  die "$1"
+else
+  main # run the code when ran as sudo
 fi
-
-parse_params "$@"
-setup_colors
-
-# script logic here
-clear
-change_title_print_banner
-change_directory
-get_interface_ip
-set_dot_server
-set_keep_alive
-msg "${GREEN}... dns-tls-assistant complete ...${NOFORMAT}"
-run_with_arguments

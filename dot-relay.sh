@@ -16,7 +16,7 @@ function change_title_print_banner() {
 function change_directory() {
     echo "Please specify the directory of dns-tls-relay-master (downloaded from https://www.github.com/DOWRIGHTTV/dns-tls-relay) here : "
     read -r dot_relay_dir
-    cd "$dot_relay_dir" || die "$1"
+    cd "$dot_relay_dir" || exit
 }
 
 # Gets the interface IP that will be used as the DNS server

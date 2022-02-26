@@ -7,7 +7,7 @@ This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy 
 
 # How To Install/Use?
 ## Windows 10 (w/ Linux VM)
-  1. Create a Linux VM, Make that VM use Bridged networking mode.
+  1. Create a Linux VM (Make that VM use bridged networking mode).
   2. Download DNS TLS Relay and this script.
   3. Open a Terminal where this script is located.
   4. Enter "chmod +x dot-relay.sh" hit enter.
@@ -26,7 +26,7 @@ This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy 
 I decided to create this script because I wanted to have a simple way of running the DNS TLS Relay instead of having to remember the command, as I cannot just let my computer run 24/7.
 
 # How It Works
-This script is basically a wrapper for running the DNS TLS relay command [(found here)](https://github.com/DOWRIGHTTV/dns-tls-relay). 
+This script is basically a wrapper for running the [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay). 
 
 # Known Issues
  - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.

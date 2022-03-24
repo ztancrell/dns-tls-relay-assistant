@@ -1,5 +1,5 @@
 # dns tls relay assistant
-This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy proxy).
+  - This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy proxy).
 
 # Requirements
   1. Windows 10 & Linux VM (in bridged networking mode)
@@ -23,10 +23,10 @@ This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy 
 
  
 # Why Did I Make This
-I decided to create this script because I wanted to have a simple way of running the DNS TLS Relay instead of having to remember the command, as I cannot just let my computer run 24/7.
+  - I decided to create this script because I wanted to have a simple way of running the DNS TLS Relay instead of having to remember the command, as I cannot just let my computer run 24/7.
 
 # How It Works
-This script is basically a wrapper for running the [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay). 
+  - This script is basically a wrapper for running the [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay). 
 
 # TODO
   - Make the script use a configuration file for ease of use/simplicity.
@@ -37,7 +37,7 @@ This script is basically a wrapper for running the [DNS TLS RELAY](https://githu
   - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
 
 # Credits
-[DOWRIGHT](https://www.github.com/DOWRIGHTTV) - DNS TLS RELAY
+  - [DOWRIGHT](https://www.github.com/DOWRIGHTTV) - DNS TLS RELAY
 
 # Contribute
-You can contribute to this project by helping me improve this script in anyway possible. Thanks!
+  - You can contribute to this project by helping me improve this script in anyway possible. Thanks!

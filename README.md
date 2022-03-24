@@ -28,9 +28,13 @@ I decided to create this script because I wanted to have a simple way of running
 # How It Works
 This script is basically a wrapper for running the [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay). 
 
+# TODO
+  - Make the script use a configuration file for ease of use/simplicity.
+  - Secure user input. **NEVER TRUST USER INPUT**
+  - Improve this script as much as possible.
+
 # Known Issues
- - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
- - The script currently does not save your configuration to a file, I am working on implementing this because I find it annoying having retype everything.
+  - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
 
 # Credits
 [DOWRIGHT](https://www.github.com/DOWRIGHTTV) - DNS TLS RELAY

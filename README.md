@@ -1,5 +1,5 @@
 # dns tls relay assistant
-  - This script is a user friendly way of running DOWRIGHT's dns tls relay (privacy proxy).
+  - This script is a user friendly way of running DOWRIGHT's DNS TLS Relay.
 
 # Requirements
   1. Windows 10 & Linux VM (in bridged networking mode)

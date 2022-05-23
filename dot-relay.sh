@@ -37,7 +37,6 @@ set_keep_alive() {
 # running the python script with the requested arguments
 run_with_arguments() {
   printf '\033]2;DNS TLS Relay\a' # literally just changes the title of terminal
-  printf "!! ATTENTION !! : If you use Linux with NetworkManager, Run 'sudo systemctl restart NetworkManager.service' to ensure everything works (you should see connections being made)\n"
   python3 ./run_relay.py -l"$interface_ip" -r "$primary_dns" "$secondary_dns" -k"$keep_alive" -c -v
 }
 

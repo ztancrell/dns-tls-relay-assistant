@@ -34,6 +34,8 @@
   - Improve this script as much as possible.
 
 # Known Issues
+  - If you use Linux with NetworkManager, Run 'sudo systemctl restart NetworkManager.service' to ensure everything works (you should see connections being made)
+  
   - If you run this and then shutdown your PC, Your PC will be disconnected until you open your Linux VM running this script. Best solution to this is either purchase a raspberry pi and run it on there or set the VM to run at startup.
 
 # Credits

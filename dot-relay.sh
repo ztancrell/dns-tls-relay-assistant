@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Gets the working directory where the dot-relay script is.
+# Prevents having to type the dns-tls-relay-master directory.
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )" # http://stackoverflow.com/a/246128
+
 # Enforce the “Fail-Fast” Principle
 set -o errexit
 set -o nounset
@@ -7,9 +11,9 @@ set -o pipefail
 
 # Get/Set the directory for the dns over tls relay
 change_directory() {
-  printf "Please specify the DNS TLS RELAY directory : \n"
-  read -r dot_relay_dir
-  cd "$dot_relay_dir" || exit
+#  printf "Please specify the DNS TLS RELAY directory : \n"
+#  read -r DIR
+  cd "$DIR" || exit
 }
 
 # Gets the interface IP that will be used as the DNS server

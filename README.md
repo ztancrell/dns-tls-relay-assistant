@@ -9,17 +9,17 @@
 ## Windows 10 (w/ Linux VM)
   1. Create a Linux VM (Make that VM use bridged networking mode).
   2. Download DNS TLS Relay and this script.
-  3. Open a Terminal where this script is located.
+  3. Move this script into the dns-tls-relay-master directory and open a terminal in this directory.
   4. Enter "chmod +x dot-relay.sh" hit enter.
   5. Enter "sudo ./dot-relay.sh" hit enter, run through setup.
-  7. Enjoy!
+  6. Enjoy!
 
 ## Linux Terminal
-  1. Download DNS TLS Relay and this script.
-  2. Open a terminal where this script is located.
-  3. Enter "chmod +x dot-relay.sh" hit enter.
-  4. Enter "sudo ./dot-relay.sh" hit enter, run through setup.
-  5. Enjoy!
+  2. Download DNS TLS Relay and this script.
+  3. Move this script into the dns-tls-relay-master directory and open a terminal in this directory.
+  4. Enter "chmod +x dot-relay.sh" hit enter.
+  5. Enter "sudo ./dot-relay.sh" hit enter, run through setup.
+  6. Enjoy!
 
  
 # Why Did I Make This

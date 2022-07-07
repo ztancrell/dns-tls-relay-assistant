@@ -31,8 +31,7 @@
   - This script is basically a wrapper for running the [DNS TLS RELAY](https://github.com/DOWRIGHTTV/dns-tls-relay). 
 
 # TODO
-  - Make the script use a configuration file for ease of use/simplicity.
-  - Secure user input. **NEVER TRUST USER INPUT**
+  - Somehow make the script able to save configurations and automatically run with that config (for ease of use).
   - Improve this script as much as possible.
 
 # Known Issues

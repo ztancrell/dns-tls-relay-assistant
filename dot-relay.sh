@@ -18,7 +18,6 @@ change_directory() {
 
 # Gets the interface IP that will be used as the DNS server
 get_interface_ip() {
-  printf "!! ATTENTION !! : This IP goes into your preferred DNS server on your HOST OS\n"
   printf "Enter interface IP here (ex. 127.0.0.1): \n"
   read -r interface_ip
 }

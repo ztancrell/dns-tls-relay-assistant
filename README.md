@@ -1,6 +1,7 @@
 # dns tls relay assistant
 
-> *By hand, AI-improved*: I wrote this by hand, then used AI to improve it. [My other projects and their tags](https://github.com/ztancrell)
+> [!NOTE]
+> **By hand, AI-improved** <sup>[About my tags](https://github.com/ztancrell)</sup>
 
   - This script is a user friendly way of running DOWRIGHT's DNS TLS Relay (privacy proxy).
 
